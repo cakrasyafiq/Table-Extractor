@@ -3,7 +3,7 @@ import cv2
 import pandas as pd
 import io
 import re
-from paddleocr import PPStructure
+from paddleocr import PPStructureV3
 from config import Config
 
 class NutritionalTableExtractor:
@@ -20,7 +20,7 @@ class NutritionalTableExtractor:
             # We must set layout=False. 
             kwargs['layout'] = False
             
-        self.table_engine = PPStructure(**kwargs)
+        self.table_engine = PPStructureV3(**kwargs)
         
     def extract_from_image(self, image_path):
         if not os.path.exists(image_path):
